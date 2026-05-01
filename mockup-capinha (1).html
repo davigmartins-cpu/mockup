@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup — Capinha Personalizada</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#eeeeed;color:#1a1a1a;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem 3rem;gap:1.6rem;}
+header{text-align:center;}
+header h1{font-size:17px;font-weight:600;letter-spacing:-.2px;}
+header p{font-size:12px;color:#999;margin-top:3px;}
+.model-bar{width:100%;max-width:620px;background:#fff;border:1px solid #e0e0dd;border-radius:14px;padding:14px 16px;}
+.model-bar label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#999;display:block;margin-bottom:7px;}
+select{width:100%;padding:9px 12px;border:1px solid #e0e0dd;border-radius:9px;background:#fafafa;color:#1a1a1a;font-size:14px;cursor:pointer;outline:none;}
+select:focus{border-color:#aaa;}
+.studio{display:flex;gap:2.4rem;align-items:flex-start;flex-wrap:wrap;justify-content:center;width:100%;max-width:700px;}
+#sv{display:block;user-select:none;-webkit-user-select:none;cursor:default;touch-action:none;}
+#sv.has-image{cursor:grab;}
+#sv.has-image:active{cursor:grabbing;}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:210px;max-width:250px;flex:1;}
+.card{background:#fff;border:1px solid #e0e0dd;border-radius:14px;padding:15px;}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#bbb;margin-bottom:12px;}
+.drop-area{border:1.5px dashed #d4d4d0;border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s;}
+.drop-area:hover,.drop-area.dragging{background:#f5f5f3;border-color:#aaa;}
+.drop-icon{font-size:26px;margin-bottom:7px;}
+.drop-area strong{font-size:13.5px;font-weight:500;display:block;margin-bottom:3px;}
+.drop-area span{font-size:12px;color:#aaa;}
+.up-btn{margin-top:10px;display:inline-block;font-size:13px;padding:7px 16px;border:1px solid #e0e0dd;border-radius:8px;cursor:pointer;background:#fff;color:#1a1a1a;transition:background .15s;}
+.up-btn:hover{background:#f5f5f3;}
+#fi{display:none;}
+.zoom-row{display:flex;align-items:center;gap:7px;}
+.icon-btn{width:32px;height:32px;flex-shrink:0;border:1px solid #e0e0dd;border-radius:8px;background:#fafafa;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#444;transition:background .1s;}
+.icon-btn:hover{background:#f0f0ee;}
+input[type=range]{flex:1;accent-color:#222;cursor:pointer;}
+.zoom-val{font-size:12px;color:#999;min-width:34px;text-align:right;font-variant-numeric:tabular-nums;}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;}
+.btn-grid.single{grid-template-columns:1fr;}
+.act{padding:9px 8px;border:1px solid #e0e0dd;border-radius:9px;background:#fafafa;color:#1a1a1a;font-size:12.5px;cursor:pointer;text-align:center;transition:background .15s;white-space:nowrap;}
+.act:hover{background:#f0f0ee;}
+.act.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+.act.danger{color:#c0392b;}
+.act.danger:hover{background:#fdf0ee;border-color:#e0b0aa;}
+.act.primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-size:13px;padding:10px;}
+.act.primary:hover{background:#333;}
+.color-row{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.color-row label{font-size:13px;color:#555;flex:1;}
+input[type=color]{width:36px;height:30px;border:1px solid #e0e0dd;border-radius:7px;cursor:pointer;padding:2px;background:#fafafa;}
+.hint-text{font-size:11px;color:#bbb;text-align:center;line-height:1.55;margin-top:10px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mockup — Capinha Personalizada</h1>
+  <p>Arraste a imagem para mover · Role o mouse para zoom · Dois dedos no mobile</p>
+</header>
+
+<div class="model-bar">
+  <label for="ms">Modelo da capinha</label>
+  <select id="ms"></select>
+</div>
+
+<div class="studio">
+  <svg id="sv" width="200" height="422" viewBox="0 0 200 422"
+       xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <clipPath id="caseClip">
+        <rect x="5" y="5" width="190" height="412" rx="31" ry="31"/>
+      </clipPath>
+      <filter id="camShadow" x="-40%" y="-40%" width="180%" height="180%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#000000cc"/>
+      </filter>
+      <radialGradient id="lensShine" cx="32%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#282828"/>
+        <stop offset="50%" stop-color="#111"/>
+        <stop offset="100%" stop-color="#1e1e1e"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Frame ultra-fino -->
+    <rect x="0" y="0" width="200" height="422" rx="34" ry="34" fill="url(#frameGrad)"/>
+    <rect x="2" y="2" width="196" height="418" rx="33" ry="33" fill="#111"/>
+    <rect x="3.5" y="3.5" width="193" height="415" rx="32" ry="32" fill="#0f0f0f"/>
+
+    <!-- Fundo da capinha -->
+    <rect id="cb" x="5" y="5" width="190" height="412" rx="31" ry="31" fill="#f2f2f0"/>
+
+    <!-- Imagem do usuário -->
+    <g id="imgGroup" clip-path="url(#caseClip)">
+      <image id="ci" x="5" y="5" width="190" height="412"
+             preserveAspectRatio="none" style="display:none;"/>
+    </g>
+
+    <!-- Câmera (sobre a imagem) -->
+    <g id="cg"></g>
+
+    <!-- Acabamento interno -->
+    <rect x="5" y="5" width="190" height="412" rx="31" ry="31"
+          fill="none" stroke="#2a2a2a" stroke-width=".7"/>
+
+    <!-- Botões laterais -->
+    <rect x="0"     y="94"  width="3.5" height="26" rx="1.75" fill="#1c1c1c"/>
+    <rect x="0"     y="132" width="3.5" height="26" rx="1.75" fill="#1c1c1c"/>
+    <rect x="0"     y="170" width="3.5" height="26" rx="1.75" fill="#1c1c1c"/>
+    <rect x="196.5" y="120" width="3.5" height="54" rx="1.75" fill="#1c1c1c"/>
+  </svg>
+
+  <div class="panel">
+    <div class="card">
+      <div class="card-title">Design</div>
+      <div class="drop-area" id="da">
+        <div class="drop-icon">🖼</div>
+        <strong>Adicionar imagem</strong>
+        <span>Arraste ou clique para upload</span>
+        <label class="up-btn" for="fi">Escolher arquivo</label>
+        <input type="file" id="fi" accept="image/*">
+      </div>
+      <div class="color-row">
+        <label for="bgColor">Cor de fundo</label>
+        <input type="color" id="bgColor" value="#f2f2f0">
+      </div>
+    </div>
+
+    <div class="card" id="adjustCard" style="display:none;">
+      <div class="card-title">Ajustar imagem</div>
+      <div class="zoom-row">
+        <button class="icon-btn" id="zoomOut">−</button>
+        <input type="range" id="zoomSlider" min="50" max="300" value="100" step="1">
+        <button class="icon-btn" id="zoomIn">+</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+      </div>
+      <div class="btn-grid">
+        <button class="act" id="fillBtn">⬛ Preencher</button>
+        <button class="act" id="fitBtn">↔ Ajustar</button>
+        <button class="act" id="centerBtn">◎ Centralizar</button>
+        <button class="act" id="mirrorBtn">⇄ Espelhar</button>
+      </div>
+      <div class="btn-grid single" style="margin-top:8px;">
+        <button class="act danger" id="clearBtn">✕ Remover imagem</button>
+      </div>
+      <p class="hint-text">Arraste para mover · Role para zoom<br>No celular: arraste e pellizco</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Exportar</div>
+      <button class="act primary" id="db">⬇ Baixar mockup (SVG)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// HELPERS DE CÂMERA
+// ══════════════════════════════════════════
+function lens(cx,cy,r){
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#0f0f0f" stroke="#404040" stroke-width=".9"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-2)+'" fill="#080812"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-4.5)+'" fill="#0c1020"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#lensShine)"/>'
+        +'<circle cx="'+(cx-r*.24)+'" cy="'+(cy-r*.24)+'" r="'+(r*.16)+'" fill="rgba(255,255,255,.25)"/>';
+}
+function flash(x,y){
+  return '<rect x="'+x+'" y="'+y+'" width="15" height="9" rx="4.5" fill="#0e0e0e" stroke="#2e2e2e" stroke-width=".5"/>'
+        +'<circle cx="'+(x+7.5)+'" cy="'+(y+4.5)+'" r="3" fill="#f5c518" opacity=".65"/>'
+        +'<circle cx="'+(x+7.5)+'" cy="'+(y+4.5)+'" r="1.5" fill="#fff8e0" opacity=".5"/>';
+}
+function lidar(cx,cy){
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#0f0f0f" stroke="#2e2e2e" stroke-width=".5"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="#080818"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="1.5" fill="rgba(180,200,255,.2)"/>';
+}
+function sensor(cx,cy,r){
+  r=r||4.5;
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#0f0f0f" stroke="#2a2a2a" stroke-width=".4"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-2)+'" fill="#09091a"/>';
+}
+function camMod(x,y,w,h,r){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" ry="'+r+'" fill="#141414" filter="url(#camShadow)"/>'
+        +'<rect x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(w-3)+'" height="'+(h-3)+'" rx="'+(r-1)+'" ry="'+(r-1)+'" fill="#1c1c1c" stroke="#272727" stroke-width=".6"/>';
+}
+
+// ══════════════════════════════════════════
+// RECORTE PARA iPHONE 17 Pro / Air
+//
+// Retângulo com cantos arredondados em todos os lados
+// e margem de ~3mm (≈8px no SVG) em relação às bordas
+// da capinha — exatamente como nas capinhas reais.
+//
+// Capinha: x=5, y=5, w=190, h=412
+// Margem 3mm ≈ 8px → recorte começa em x=13, y=13
+// Largura: 190 - 2×8 = 174px  |  rx=20 em todos os cantos
+// ══════════════════════════════════════════
+
+// iPhone 17 Pro / Pro Max
+// Câmera tripla (triângulo) à esquerda + flash/sensores à direita
+function cam17Pro(){
+  // Recorte arredondado com margem nas 4 bordas
+  var cut =
+    '<rect x="13" y="13" width="174" height="102" rx="20" ry="20"'
+    +' fill="#121212" filter="url(#camShadow)"/>'
+    +'<rect x="14.5" y="14.5" width="171" height="99" rx="18.5" ry="18.5"'
+    +' fill="#1a1a1a" stroke="#252525" stroke-width=".7"/>';
+  // Brilho sutil no topo do recorte
+  var sheen =
+    '<rect x="14.5" y="14.5" width="171" height="18" rx="18.5" ry="18.5"'
+    +' fill="rgba(255,255,255,0.025)"/>';
+  // Lentes em triângulo — metade esquerda
+  var lenses = lens(40,47,13) + lens(78,47,13) + lens(59,80,12.5);
+  // Flash, LiDAR e sensores — metade direita
+  var right =
+      flash(132,23)
+    + lidar(161,44)
+    + sensor(174,64,5)
+    + sensor(163,80,4);
+  return cut+sheen+lenses+right;
+}
+
+// iPhone 17 Air
+// Câmera única à esquerda + flash/sensor à direita
+function cam17Air(){
+  var cut =
+    '<rect x="13" y="13" width="174" height="86" rx="20" ry="20"'
+    +' fill="#121212" filter="url(#camShadow)"/>'
+    +'<rect x="14.5" y="14.5" width="171" height="83" rx="18.5" ry="18.5"'
+    +' fill="#1a1a1a" stroke="#252525" stroke-width=".7"/>';
+  var sheen =
+    '<rect x="14.5" y="14.5" width="171" height="16" rx="18.5" ry="18.5"'
+    +' fill="rgba(255,255,255,0.025)"/>';
+  var cam = lens(52,50,17);
+  var right =
+      flash(136,24)
+    + sensor(162,45,5.5)
+    + sensor(174,65,4);
+  return cut+sheen+cam+right;
+}
+
+// ══════════════════════════════════════════
+// TODOS OS PERFIS DE CÂMERA
+// ══════════════════════════════════════════
+var CAMS = {
+  iphone_17_pro: cam17Pro,
+  iphone_17_air: cam17Air,
+
+  // iPhone 16/15/14/13/12 Pro — módulo quadrado, tripla triangular
+  iphone_pro: function(){
+    return camMod(12,12,82,82,19)
+      + lens(35,37,12.5) + lens(73,37,12.5) + lens(54,70,12.5)
+      + flash(60,17) + lidar(24,71)
+      + '<rect x="49" y="16" width="14" height="7.5" rx="3.5" fill="#0e0e0e" stroke="#2a2a2a" stroke-width=".4"/>'
+      + '<circle cx="56" cy="19.7" r="2.2" fill="rgba(200,220,255,.28)"/>';
+  },
+
+  // iPhone 17 / 16 / 15 / 14 / 13 / 12 standard — dupla vertical
+  iphone_std: function(){
+    return camMod(13,13,52,90,15)
+      + lens(39,39,12.5) + lens(39,74,11)
+      + flash(53,53);
+  },
+
+  // iPhone 11 família — dupla horizontal
+  iphone_11: function(){
+    return camMod(13,13,88,56,16)
+      + lens(36,41,12) + lens(74,41,12)
+      + flash(20,17)
+      + '<circle cx="56" cy="20" r="5.5" fill="#0f0f0f" stroke="#2a2a2a" stroke-width=".5"/>'
+      + '<circle cx="56" cy="20" r="3.2" fill="#1a1208"/>'
+      + '<circle cx="56" cy="20" r="1.8" fill="#f5c518" opacity=".6"/>';
+  },
+
+  // Samsung Ultra — tira vertical 4 lentes
+  samsung_ultra: function(){
+    return camMod(12,12,56,150,23)
+      + lens(40,42,13) + lens(40,79,11.5) + lens(40,113,11.5) + lens(40,140,9)
+      + flash(49,19) + lidar(52,105);
+  },
+
+  // Samsung S standard — tripla vertical
+  samsung_std: function(){
+    return camMod(12,12,54,110,16)
+      + lens(39,39,12) + lens(39,72,10.5) + lens(39,102,9.5)
+      + flash(49,20);
+  },
+
+  // Android tripla
+  android_triple: function(){
+    return camMod(12,12,66,94,17)
+      + lens(37,38,12) + lens(62,38,10) + lens(37,72,11)
+      + flash(55,60);
+  },
+
+  // Android dupla
+  android_dual: function(){
+    return camMod(12,12,52,78,15)
+      + lens(38,38,11.5) + lens(38,68,10)
+      + flash(49,19);
+  },
+
+  // Android simples
+  android_single: function(){
+    return '<circle cx="40" cy="40" r="24" fill="#141414" filter="url(#camShadow)"/>'
+          +'<circle cx="40" cy="40" r="22" fill="#1c1c1c" stroke="#272727" stroke-width=".6"/>'
+          + lens(40,40,15) + flash(56,23);
+  }
+};
+
+// ══════════════════════════════════════════
+// MODELOS
+// ══════════════════════════════════════════
+var MODELS = [
+  {b:'Apple',l:'iPhone 17 Pro Max', c:'iphone_17_pro'},
+  {b:'Apple',l:'iPhone 17 Pro',     c:'iphone_17_pro'},
+  {b:'Apple',l:'iPhone 17 Air',     c:'iphone_17_air'},
+  {b:'Apple',l:'iPhone 17',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 16e',        c:'iphone_std'},
+  {b:'Apple',l:'iPhone 16 Pro Max', c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 16 Plus',    c:'iphone_std'},
+  {b:'Apple',l:'iPhone 16 Pro',     c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 16',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 15 Pro Max', c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 15 Plus',    c:'iphone_std'},
+  {b:'Apple',l:'iPhone 15 Pro',     c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 15',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 14 Pro Max', c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 14 Plus',    c:'iphone_std'},
+  {b:'Apple',l:'iPhone 14 Pro',     c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 14',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 13 Pro Max', c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 13 Pro',     c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 13',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 12 Pro Max', c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 12 Pro',     c:'iphone_pro'},
+  {b:'Apple',l:'iPhone 12',         c:'iphone_std'},
+  {b:'Apple',l:'iPhone 11 Pro Max', c:'iphone_11'},
+  {b:'Apple',l:'iPhone 11 Pro',     c:'iphone_11'},
+  {b:'Apple',l:'iPhone 11',         c:'iphone_11'},
+  {b:'Samsung',l:'Galaxy S25+',      c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S25 Ultra', c:'samsung_ultra'},
+  {b:'Samsung',l:'Galaxy S25',       c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S24+',      c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S24 Ultra', c:'samsung_ultra'},
+  {b:'Samsung',l:'Galaxy S24 FE',    c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S24',       c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S23+',      c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S23 Ultra', c:'samsung_ultra'},
+  {b:'Samsung',l:'Galaxy S23 FE',    c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S23',       c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S22+',      c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S22 Ultra', c:'samsung_ultra'},
+  {b:'Samsung',l:'Galaxy S22',       c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S21+',      c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy S21 Ultra', c:'samsung_ultra'},
+  {b:'Samsung',l:'Galaxy S21',       c:'samsung_std'},
+  {b:'Samsung',l:'Galaxy A56',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A55',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A54',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A53',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A52',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A36',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A35',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A34',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A26',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A25',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A23',  c:'android_dual'},
+  {b:'Samsung',l:'Galaxy A16',  c:'android_single'},
+  {b:'Samsung',l:'Galaxy A15',  c:'android_single'},
+  {b:'Samsung',l:'Galaxy A14',  c:'android_single'},
+  {b:'Samsung',l:'Galaxy A06',  c:'android_single'},
+  {b:'Samsung',l:'Galaxy A05S', c:'android_single'},
+  {b:'Samsung',l:'Galaxy A05',  c:'android_single'},
+  {b:'Xiaomi',l:'Xiaomi 14T',           c:'android_triple'},
+  {b:'Xiaomi',l:'Redmi Note 14 Pro 4G', c:'android_dual'},
+  {b:'Xiaomi',l:'Redmi Note 14 5G',     c:'android_dual'},
+  {b:'Xiaomi',l:'Redmi Note 13 Pro+',   c:'android_dual'},
+  {b:'Xiaomi',l:'Redmi Note 13 Pro 5G', c:'android_dual'},
+  {b:'Xiaomi',l:'Redmi Note 13 5G',     c:'android_dual'},
+  {b:'Xiaomi',l:'Poco X7 Pro',          c:'android_triple'},
+  {b:'Xiaomi',l:'Poco X6 Pro',          c:'android_dual'},
+  {b:'Motorola',l:'Edge 50 Pro', c:'android_triple'},
+  {b:'Motorola',l:'Edge 50',     c:'android_dual'},
+  {b:'Motorola',l:'G86',         c:'android_dual'},
+  {b:'Motorola',l:'G54',         c:'android_dual'}
+];
+
+// ══════════════════════════════════════════
+// POPULAR SELECT
+// ══════════════════════════════════════════
+var sel=document.getElementById('ms');
+var grps={};
+MODELS.forEach(function(m){if(!grps[m.b])grps[m.b]=[];grps[m.b].push(m);});
+Object.keys(grps).forEach(function(b){
+  var og=document.createElement('optgroup');og.label=b;
+  grps[b].forEach(function(m,i){
+    var o=document.createElement('option');
+    o.value=b+'_'+i;o.textContent=m.l;o.dataset.cam=m.c;
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
+});
+function upCam(){
+  var o=sel.options[sel.selectedIndex];
+  var fn=CAMS[o.dataset.cam];
+  if(fn) document.getElementById('cg').innerHTML=fn();
+}
+sel.addEventListener('change',upCam);
+upCam();
+
+// ══════════════════════════════════════════
+// ESTADO DA IMAGEM
+// ══════════════════════════════════════════
+var CASE={x:5,y:5,w:190,h:412};
+var imgState=null,mirrored=false;
+var sv=document.getElementById('sv');
+var ci=document.getElementById('ci');
+var cb=document.getElementById('cb');
+var fi=document.getElementById('fi');
+var da=document.getElementById('da');
+var adjustCard=document.getElementById('adjustCard');
+var zoomSlider=document.getElementById('zoomSlider');
+var zoomVal=document.getElementById('zoomVal');
+var mirrorBtn=document.getElementById('mirrorBtn');
+var bgColor=document.getElementById('bgColor');
+
+function toSVG(cx,cy){var r=sv.getBoundingClientRect();return{x:(cx-r.left)*(200/r.width),y:(cy-r.top)*(422/r.height)};}
+function renderRect(){
+  if(!imgState)return null;
+  var rw=imgState.natW*imgState.scale,rh=imgState.natH*imgState.scale;
+  return{x:CASE.x+CASE.w/2-rw/2+imgState.panX,y:CASE.y+CASE.h/2-rh/2+imgState.panY,w:rw,h:rh};
+}
+function applyTransform(){
+  if(!imgState)return;
+  var r=renderRect();
+  ci.setAttribute('x',r.x);ci.setAttribute('y',r.y);
+  ci.setAttribute('width',r.w);ci.setAttribute('height',r.h);
+  ci.setAttribute('transform',mirrored?'translate(200,0) scale(-1,1)':'');
+  var pct=Math.round((imgState.scale/imgState.coverScale)*100);
+  pct=Math.max(50,Math.min(300,pct));
+  zoomSlider.value=pct;zoomVal.textContent=pct+'%';
+}
+function coverScale(nw,nh){return Math.max(CASE.w/nw,CASE.h/nh);}
+function fitScale(nw,nh){return Math.min(CASE.w/nw,CASE.h/nh);}
+
+function loadImg(file){
+  if(!file||!file.type.startsWith('image/'))return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var cs=coverScale(img.naturalWidth,img.naturalHeight);
+      imgState={natW:img.naturalWidth,natH:img.naturalHeight,scale:cs,coverScale:cs,panX:0,panY:0};
+      mirrored=false;mirrorBtn.classList.remove('active');
+      ci.setAttributeNS('http://www.w3.org/1999/xlink','href',e.target.result);
+      ci.setAttribute('href',e.target.result);
+      ci.style.display='block';
+      cb.setAttribute('fill',bgColor.value);
+      sv.classList.add('has-image');
+      adjustCard.style.display='block';
+      applyTransform();
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+fi.addEventListener('change',function(e){loadImg(e.target.files[0]);});
+da.addEventListener('dragover',function(e){e.preventDefault();da.classList.add('dragging');});
+da.addEventListener('dragleave',function(){da.classList.remove('dragging');});
+da.addEventListener('drop',function(e){e.preventDefault();da.classList.remove('dragging');loadImg(e.dataTransfer.files[0]);});
+bgColor.addEventListener('input',function(){cb.setAttribute('fill',this.value);});
+
+// ── Drag mouse ─────────────
+var dragging=false,lastSVG={x:0,y:0};
+sv.addEventListener('mousedown',function(e){if(!imgState)return;dragging=true;lastSVG=toSVG(e.clientX,e.clientY);e.preventDefault();});
+window.addEventListener('mousemove',function(e){
+  if(!dragging||!imgState)return;
+  var cur=toSVG(e.clientX,e.clientY);
+  imgState.panX+=mirrored?-(cur.x-lastSVG.x):(cur.x-lastSVG.x);
+  imgState.panY+=cur.y-lastSVG.y;
+  lastSVG=cur;applyTransform();
+});
+window.addEventListener('mouseup',function(){dragging=false;});
+
+// ── Touch ───────────────────
+var lastTouch=null,lastPinch=null;
+sv.addEventListener('touchstart',function(e){
+  if(!imgState)return;
+  if(e.touches.length===1){lastTouch=toSVG(e.touches[0].clientX,e.touches[0].clientY);lastPinch=null;}
+  else if(e.touches.length===2){lastPinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);lastTouch=null;}
+  e.preventDefault();
+},{passive:false});
+sv.addEventListener('touchmove',function(e){
+  if(!imgState)return;
+  if(e.touches.length===1&&lastTouch){
+    var cur=toSVG(e.touches[0].clientX,e.touches[0].clientY);
+    imgState.panX+=mirrored?-(cur.x-lastTouch.x):(cur.x-lastTouch.x);
+    imgState.panY+=cur.y-lastTouch.y;
+    lastTouch=cur;applyTransform();
+  }else if(e.touches.length===2&&lastPinch!==null){
+    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    imgState.scale=Math.max(imgState.coverScale*.5,Math.min(imgState.coverScale*3,imgState.scale*(d/lastPinch)));
+    lastPinch=d;applyTransform();
+  }
+  e.preventDefault();
+},{passive:false});
+sv.addEventListener('touchend',function(){lastTouch=null;lastPinch=null;});
+
+// ── Scroll zoom ─────────────
+sv.addEventListener('wheel',function(e){
+  if(!imgState)return;e.preventDefault();
+  var f=e.deltaY<0?1.08:0.926;
+  imgState.scale=Math.max(imgState.coverScale*.5,Math.min(imgState.coverScale*3,imgState.scale*f));
+  applyTransform();
+},{passive:false});
+
+// ── Zoom controls ───────────
+zoomSlider.addEventListener('input',function(){if(!imgState)return;imgState.scale=imgState.coverScale*(parseInt(this.value)/100);applyTransform();});
+document.getElementById('zoomIn').addEventListener('click',function(){if(!imgState)return;imgState.scale=Math.min(imgState.coverScale*3,imgState.scale*1.12);applyTransform();});
+document.getElementById('zoomOut').addEventListener('click',function(){if(!imgState)return;imgState.scale=Math.max(imgState.coverScale*.5,imgState.scale/1.12);applyTransform();});
+
+// ── Presets ─────────────────
+document.getElementById('fillBtn').addEventListener('click',function(){if(!imgState)return;imgState.scale=coverScale(imgState.natW,imgState.natH);imgState.panX=0;imgState.panY=0;applyTransform();});
+document.getElementById('fitBtn').addEventListener('click',function(){if(!imgState)return;imgState.scale=fitScale(imgState.natW,imgState.natH);imgState.panX=0;imgState.panY=0;applyTransform();});
+document.getElementById('centerBtn').addEventListener('click',function(){if(!imgState)return;imgState.panX=0;imgState.panY=0;applyTransform();});
+
+// ── Espelhar ────────────────
+mirrorBtn.addEventListener('click',function(){
+  if(!imgState)return;
+  mirrored=!mirrored;
+  mirrorBtn.classList.toggle('active',mirrored);
+  imgState.panX=-imgState.panX;
+  applyTransform();
+});
+
+// ── Limpar ──────────────────
+document.getElementById('clearBtn').addEventListener('click',function(){
+  imgState=null;mirrored=false;
+  ci.style.display='none';ci.removeAttribute('href');ci.setAttribute('transform','');
+  cb.setAttribute('fill',bgColor.value);
+  sv.classList.remove('has-image');adjustCard.style.display='none';
+  mirrorBtn.classList.remove('active');fi.value='';
+  zoomSlider.value=100;zoomVal.textContent='100%';
+});
+
+// ── Download ────────────────
+document.getElementById('db').addEventListener('click',function(){
+  var s=new XMLSerializer().serializeToString(sv);
+  var blob=new Blob([s],{type:'image/svg+xml'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;
+  a.download='mockup-'+sel.options[sel.selectedIndex].textContent.replace(/\s+/g,'-')+'.svg';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
